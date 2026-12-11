@@ -1,7 +1,7 @@
 package com.serilum.scaffoldingdropsnearby;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.scaffoldingdropsnearby.neoforge.events.NeoForgeScaffoldingEvent;
 import com.serilum.scaffoldingdropsnearby.util.Reference;
 import net.neoforged.neoforge.common.NeoForge;

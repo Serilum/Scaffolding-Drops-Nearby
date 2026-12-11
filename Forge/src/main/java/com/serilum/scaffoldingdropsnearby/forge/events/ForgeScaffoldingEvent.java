@@ -1,6 +1,6 @@
 package com.serilum.scaffoldingdropsnearby.forge.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.scaffoldingdropsnearby.events.ScaffoldingEvent;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
