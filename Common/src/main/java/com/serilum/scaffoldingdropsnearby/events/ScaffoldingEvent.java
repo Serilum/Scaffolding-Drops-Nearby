@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ScaffoldingBlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ScaffoldingBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -20,8 +20,8 @@ public class ScaffoldingEvent {
 	private static final CopyOnWriteArrayList<BlockPos> lastScaffoldings = new CopyOnWriteArrayList<BlockPos>();
 	private static final HashMap<BlockPos, Date> lastaction = new HashMap<BlockPos, Date>();
 	
-	public static void onScaffoldingItem(Level world, Entity entity) {
-		if (world.isClientSide) {
+	public static void onScaffoldingItem(Level level, Entity entity) {
+		if (level.isClientSide) {
 			return;
 		}
 		
@@ -57,13 +57,13 @@ public class ScaffoldingEvent {
 		}
 	}
 	
-	public static void onBlockBreak(Level world, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity) {
-		if (world.isClientSide) {
+	public static void onBlockBreak(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity) {
+		if (level.isClientSide) {
 			return;
 		}
 		
 		Block block = state.getBlock();
-		if (block.equals(Blocks.SCAFFOLDING)) {
+		if (block instanceof ScaffoldingBlock) {
 			lastScaffoldings.add(pos);
 			lastaction.put(pos, new Date());
 		}
